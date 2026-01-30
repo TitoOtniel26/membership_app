@@ -1,0 +1,123 @@
+<div class="max-w-md mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+  <div class="bg-gradient-to-r from-purple-600 to-pink-600 p-8 text-white text-center">
+    <h2 class="text-3xl font-bold">Join Us Today!</h2>
+    <p class="mt-2 opacity-90">Choose your membership and start exploring</p>
+  </div>
+
+  <div class="p-8">
+  <% if (locals.error && locals.error.length > 0) { %>
+      <div class="bg-red-100 text-red-700 p-4 rounded-lg mb-6">
+        <%= error[0] %>
+      </div>
+    <% } %>
+
+    <form id="registerForm" action="/auth/register" method="POST" class="space-y-5">
+
+      <div>
+        <input
+          type="text"
+          name="name"
+          placeholder="Full Name"
+          minlength="3"
+          required
+          class="w-full p-4 border border-gray-300 rounded-lg focus:ring-4 focus:ring-pink-500"
+        >
+      </div>
+
+      <!-- Email -->
+      <div>
+        <input
+          type="email"
+          name="email"
+          placeholder="Email Address"
+          required
+          class="w-full p-4 border border-gray-300 rounded-lg focus:ring-4 focus:ring-pink-500"
+        >
+      </div>
+
+      <!-- Password -->
+      <div>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Password (min 8 chars, 1 number)"
+          minlength="8"
+          required
+          class="w-full p-4 border border-gray-300 rounded-lg focus:ring-4 focus:ring-pink-500"
+        >
+      </div>
+
+      <!-- Confirm Password -->
+      <div>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="Confirm Password"
+          required
+          class="w-full p-4 border border-gray-300 rounded-lg focus:ring-4 focus:ring-pink-500"
+        >
+        <p id="passwordError" class="text-red-500 text-sm mt-2 hidden">
+          Password does not match
+        </p>
+      </div>
+
+      <!-- Membership -->
+      <div>
+        <select
+          name="membershipType"
+          required
+          class="w-full p-4 border border-gray-300 rounded-lg focus:ring-4 focus:ring-pink-500"
+        >
+          <option value="">-- Select Membership --</option>
+          <option value="A">Type A - Basic (3 Articles + 3 Videos)</option>
+          <option value="B">Type B - Standard (10 Articles + 10 Videos)</option>
+          <option value="C">Type C - Premium (Unlimited Access)</option>
+        </select>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-lg font-bold text-lg hover:scale-105 transition"
+      >
+        Create Account
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-gray-600">
+      Already a member?
+      <a href="/auth/login" class="text-purple-600 font-bold hover:underline">
+        Login
+      </a>
+    </p>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('registerForm');
+  const password = document.getElementById('password');
+  const confirmPassword = document.getElementById('confirmPassword');
+  const errorText = document.getElementById('passwordError');
+
+  form.addEventListener('submit', function (e) {
+    const pass = password.value;
+    const confirm = confirmPassword.value;
+
+    if (pass !== confirm) {
+      e.preventDefault();
+      errorText.classList.remove('hidden');
+      return;
+    }
+
+    if (!/\d/.test(pass)) {
+      e.preventDefault();
+      errorText.textContent = 'Password must contain at least 1 number';
+      errorText.classList.remove('hidden');
+      return;
+    }
+
+    errorText.classList.add('hidden');
+  });
+</script>

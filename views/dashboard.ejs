@@ -1,0 +1,37 @@
+<div class="grid grid-cols-1 w-full">
+  <div class="lg:col-span-2 space-y-8">
+    <div class="bg-white rounded-2xl shadow-2xl p-8">
+      <h1 class="text-4xl font-bold text-gray-800 mb-4">Hello, <%= user.name || 'Member' %> 👋</h1>
+      <p class="text-xl text-gray-600 mb-6">Your Membership: <span class="font-bold text-purple-600"><%= user.membershipType === 'A' ? 'Basic' : user.membershipType === 'B' ? 'Standard' : 'Premium' %></span></p>
+      
+      <!-- Access Stats with Progress Bars -->
+      <div class="space-y-6">
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="text-lg font-medium">Articles Accessed</span>
+            <span class="text-lg font-bold text-indigo-600"><%= user.articleAccessCount %> / <%= limit.articles %></span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-4">
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-4 rounded-full transition-all duration-500" style="width: <%= user.membershipType === 'C' ? 100 : (user.articleAccessCount / (user.membershipType === 'B' ? 10 : 3)) * 100 %>%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="text-lg font-medium">Videos Accessed</span>
+            <span class="text-lg font-bold text-green-600"><%= user.videoAccessCount %> / <%= limit.videos %></span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-4">
+            <div class="bg-gradient-to-r from-green-500 to-teal-500 h-4 rounded-full transition-all duration-500" style="width: <%= user.membershipType === 'C' ? 100 : (user.videoAccessCount / (user.membershipType === 'B' ? 10 : 3)) * 100 %>%"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="mt-8 flex flex-wrap gap-6">
+        <a href="/content/articles" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:from-indigo-700 hover:to-purple-700 transition transform hover:scale-105 shadow-lg">Explore Articles</a>
+        <a href="/content/videos" class="bg-gradient-to-r from-green-600 to-teal-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:from-green-700 hover:to-teal-700 transition transform hover:scale-105 shadow-lg">Watch Videos</a>
+      </div>
+    </div>
+  </div>
+  
+</div>
